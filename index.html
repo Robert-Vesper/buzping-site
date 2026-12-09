@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BuzPing — Know Before You Go</title>
+<meta name="claude:search" content="A landing page for BuzPing, a nightlife app that shows which bars and clubs are buzzing tonight. As you scroll, little glossy black figures rise out of a liquid puddle, carry an orange ping, and the liquid builds a city of towers and clubs. Below are app screens, a live vote demo and a join-the-waitlist email signup. Scroll-driven 3D-style product hero, like a luxury studio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident nightlife brand, studio-polished like a luxury product site
+   IDEA: a product reveal on a white studio floor — the "product" is a city's night
+   PICTURE: scroll-scrubbed puddle → little black figures carry the ping → towers & clubs rise
+   COLOUR and TYPE: studio white #f3f2ef, gloss black, BuzPing orange #ff6a3d, lime #c8f169; Outfit 800/900
+   LAYOUT: pinned hero (copy left, scene right), then app screens, vote demo, live stats, download, footer */
+:root{color-scheme:light;--bg:#f3f2ef;--ink:#0c0c0c;--mute:#6b6964;--or:#ff6a3d;--lime:#c8f169;--pink:#e8457c;--card:#fff;--line:#e3e1dc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(4vw,16px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:24px;letter-spacing:-.02em}
+.mark{width:34px;height:34px;border-radius:10px;background:#0b0b0b;display:grid;place-items:center;position:relative;flex:none}
+.mark i{width:9px;height:9px;border-radius:50%;background:var(--or);box-shadow:0 0 0 5px #0b0b0b,0 0 0 6px #6b2c19,0 0 0 10px #0b0b0b,0 0 0 11px #3a1a10}
+.dot{position:relative}.dot::after{content:"";position:absolute;left:50%;top:-.05em;width:.24em;height:.24em;border-radius:50%;background:var(--or);transform:translateX(-50%)}
+.links{display:flex;gap:26px;font-size:14px;font-weight:500}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:none;font:600 15px Outfit,sans-serif;color:var(--ink);text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover,.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:var(--or);border-color:var(--or);color:#fff}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+/* hero */
+.hero{height:440vh;position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;padding:70px max(4vw,16px) 24px;background:radial-gradient(120% 90% at 65% 40%,#fff 0%,var(--bg) 55%,#e7e5e0 100%)}
+.copy{position:relative;z-index:2}
+.eyebrow{font-size:13px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.live{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 0 var(--pink);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-weight:900;font-size:clamp(40px,6.2vw,92px);line-height:.92;letter-spacing:-.035em;margin:0 0 20px;text-transform:uppercase}
+.lede{font-size:18px;color:var(--mute);max-width:30ch;margin:0 0 26px}
+.stage{margin-top:28px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:12px}
+.bar{width:120px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}.bar b{display:block;height:100%;width:0;background:var(--or)}
+.scene{position:relative;height:100%;max-height:760px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .3s}
+.hint i{width:2px;height:28px;background:linear-gradient(var(--ink),transparent);animation:drip 1.4s infinite}
+@keyframes drip{from{transform:scaleY(0);transform-origin:top}to{transform:scaleY(1)}}
+.ring{transform-box:fill-box;transform-origin:center;animation:ping 2.2s infinite ease-out}
+.ring.b{animation-delay:1.1s}
+@keyframes ping{from{transform:scale(.3);opacity:.9}to{transform:scale(3.4);opacity:0}}
+.neon{filter:url(#glow)}
+/* sections */
+.band{padding:clamp(56px,8vw,120px) 0}
+h2{font-weight:800;font-size:clamp(32px,4.4vw,56px);line-height:1.02;letter-spacing:-.03em;margin:0 0 16px;text-wrap:balance}
+.sub{font-size:18px;color:var(--mute);max-width:56ch;margin:0}
+.marq{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;padding:18px 0;font-weight:800;font-size:clamp(20px,2.6vw,32px);letter-spacing:-.01em}
+.marq div{display:inline-block;animation:slide 28s linear infinite}
+.marq span{margin:0 28px}.marq em{font-style:normal;color:var(--or)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:56px}
+.ph{display:flex;flex-direction:column;gap:18px}
+.ph figure{margin:0;border-radius:34px;background:#0b0b0b;padding:8px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);transition:transform .4s}
+.ph:nth-child(2) figure{transform:translateY(40px)}
+.ph figure:hover{transform:translateY(-8px) rotate(-1deg)}
+.ph img{display:block;width:100%;border-radius:27px;aspect-ratio:1206/2622;object-fit:cover}
+.ph h3{font-size:22px;font-weight:700;margin:0;letter-spacing:-.01em}
+.ph p{margin:4px 0 0;color:var(--mute)}
+.ph:nth-child(2) .txt{margin-top:40px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--or);color:#fff;font-weight:700;font-size:14px;margin-bottom:8px}
+/* vote */
+.vote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.vcard{background:#111;color:#fff;border-radius:32px;padding:clamp(22px,3vw,36px)}
+.vhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.vhead b{font-size:clamp(22px,2.4vw,30px);font-weight:700}
+.vhead span{color:var(--lime);font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opts button{min-height:56px;border-radius:18px;border:0;background:#26262a;color:#fff;font:600 17px Outfit,sans-serif;cursor:pointer;transition:.2s}
+.opts button[aria-pressed=true]{background:#fff;color:#111}
+.opts button:hover{transform:translateY(-2px)}
+.res{margin-top:22px;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;align-items:center;gap:12px;font-size:15px}
+.track{height:10px;border-radius:10px;background:#26262a;overflow:hidden}.track i{display:block;height:100%;border-radius:10px;background:var(--or);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.row:first-child .track i{background:var(--lime)}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:#8b8a86;margin-top:14px}
+/* stats */
+.dark{background:#0b0b0b;color:#f4f1ec}
+.dark .sub{color:#a19e98}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
+.stat{border:1px solid #2a2a2a;border-radius:24px;padding:26px 22px}
+.stat b{display:block;font-size:clamp(34px,4.4vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.stat span{color:#a19e98;font-size:15px}
+.stat:first-child b{color:var(--or)}
+.small{font-size:13px;color:#77746f;margin-top:16px}
+/* cta */
+.cta{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.cta .big{font-weight:900;font-size:clamp(44px,7vw,104px);line-height:.9;letter-spacing:-.04em;text-transform:uppercase;margin:0}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wl{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:10px;margin-top:22px;max-width:620px}
+.wl input,.wl select{min-height:52px;border-radius:999px;border:1.5px solid var(--line);background:#fff;padding:0 20px;font:16px Outfit,system-ui,sans-serif;color:var(--ink)}
+.wl input:focus,.wl select:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 4px rgba(255,106,61,.18)}
+.wl input[aria-invalid=true]{border-color:var(--pink)}
+.wl .btn{min-height:52px;justify-content:center}
+.wl.done{display:none}
+.wlmsg{font-size:14px;color:var(--mute);margin:12px 0 0}
+.wlmsg.ok{font-size:18px;font-weight:600;color:var(--ink)}.wlmsg.ok::before{content:"✓";display:inline-grid;place-items:center;width:28px;height:28px;margin-right:10px;border-radius:50%;background:var(--lime);font-size:15px}
+.wlmsg.err{color:var(--pink)}
+.shot{justify-self:center;width:min(300px,80%);transform:rotate(6deg)}
+footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.links{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .stick{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-items:start;padding-top:84px}
+ h1{font-size:clamp(38px,11vw,60px);margin-bottom:12px}.lede{font-size:16px;margin-bottom:16px}.stage{margin-top:14px}
+ .copy .btn:not(.solid){display:none}
+ .phones,.vote,.cta{grid-template-columns:1fr}
+ .ph:nth-child(2) figure,.ph:nth-child(2) .txt{transform:none;margin-top:0}
+ .ph figure{max-width:300px}
+ .opts{grid-template-columns:1fr}
+ .wl{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.ring,.marq div,.live,.hint i{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top" aria-label="BuzPing home"><span class="mark"><i></i></span><span>buzp<span class="dot">ı</span>ng</span></a>
+  <div class="links"><a href="#how">How it works</a><a href="#vote">Tonight's vote</a><a href="#live">Live venues</a></div>
+  <a class="btn solid" href="#download">Join the waitlist</a>
+</nav>
+
+<section class="hero" id="top">
+  <div class="stick">
+    <div class="copy">
+      <div class="eyebrow"><span class="live"></span>Live nightlife, right now</div>
+      <h1>Know before<br>you go</h1>
+      <p class="lede">See which bars and clubs are buzzing tonight, where your friends already are, and never walk into a dead room again.</p>
+      <div class="ctas"><a class="btn solid" href="#download">Join the waitlist</a><a class="btn" href="#how">See how it works <span aria-hidden="true">→</span></a></div>
+      <div class="stage"><div class="bar"><b id="bar"></b></div><span id="cap">Scroll to start the night</span></div>
+    </div>
+    <div class="scene"><svg id="svg" viewBox="0 0 800 600" role="img" aria-label="Little black figures rise from a puddle, carry an orange ping, and a city of towers and clubs rises around them"></svg></div>
+    <div class="hint" id="hint"><span>Scroll</span><i></i></div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2 class="reveal">Your whole night, in one tap.</h2>
+    <p class="sub reveal">No more guessing whether it's packed or dead. BuzPing shows the city's energy live, so you and your crew pick the right spot the first time.</p>
+    <div class="phones">
+      <div class="ph reveal"><figure><img src="img/1-Tonight-in-Boston.jpg" alt="BuzPing Tonight screen showing the number one venue and a going-out prompt"></figure><div class="txt"><span class="num">1</span><h3>See what's buzzing</h3><p>Live scores show which spots are packed, heating up or dead, before you leave the house.</p></div></div>
+      <div class="ph reveal"><figure><img src="img/3-Your-Circle.jpg" alt="BuzPing Circle screen showing friends who are out tonight"></figure><div class="txt"><span class="num">2</span><h3>Find your circle</h3><p>See where your friends already are, then buzz them to vote on a spot together.</p></div></div>
+      <div class="ph reveal"><figure><img src="img/5-Checked-In.jpg" alt="BuzPing check-in confirmation screen"></figure><div class="txt"><span class="num">3</span><h3>Check in, crew knows</h3><p>Check in and your whole crew knows you're on the way. No group-chat chaos.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="vote" style="padding-top:0">
+  <div class="wrap vote">
+    <div class="reveal">
+      <h2>Going out tonight?</h2>
+      <p class="sub">Every night, BuzPing asks the city one question. The answers tell you where the night is headed and when it peaks. Try it.</p>
+    </div>
+    <div class="vcard reveal">
+      <div class="vhead"><b>Going out tonight?</b><span>⚡ Buzz your circle</span></div>
+      <div class="opts" id="opts">
+        <button aria-pressed="false" data-k="0">I'm going</button>
+        <button aria-pressed="false" data-k="1">Maybe</button>
+        <button aria-pressed="false" data-k="2">Not tonight</button>
+      </div>
+      <div class="res" id="res"></div>
+      <div class="note" id="vnote">Sample numbers for a Tuesday night.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="live">
+  <div class="wrap">
+    <h2 class="reveal">Every venue, live.</h2>
+    <p class="sub reveal">Tap any spot to see who's in, who's on the way, when it peaks and what it costs to get in.</p>
+    <div class="stats" id="stats">
+      <div class="stat"><b data-n="51">0</b><span>In now</span></div>
+      <div class="stat"><b data-n="62">0</b><span>On the way</span></div>
+      <div class="stat"><b>11:30 PM</b><span>Peaks</span></div>
+      <div class="stat"><b data-n="20" data-p="$">$0</b><span>Cover</span></div>
+    </div>
+    <p class="small">Sample venue, shown as it appears in the app.</p>
+  </div>
+</section>
+
+<section class="band" id="download">
+  <div class="wrap cta">
+    <div class="reveal">
+      <p class="big">Never waste another night.</p>
+      <p class="sub" style="margin-top:18px">BuzPing is launching soon. Join the waitlist and get early access before your city goes live.</p>
+      <form class="wl" id="wl" novalidate>
+        <label class="vh" for="em">Email address</label>
+        <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required>
+        <label class="vh" for="city">Your city</label>
+        <select id="city"><option value="">Your city</option><option>Boston</option><option>New York</option><option>Chicago</option><option>Miami</option><option>Los Angeles</option><option>Other</option></select>
+        <button class="btn solid" id="wlb" type="submit">Join the waitlist</button>
+      </form>
+      <p class="wlmsg" id="wlmsg" role="status" aria-live="polite">No spam. Just one email when BuzPing goes live.</p>
+    </div>
+    </div>
+    <div class="ph shot reveal"><figure><img src="img/4-Venue-Live.jpg" alt="BuzPing venue screen with live counts and who's here"></figure></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><a class="logo" href="#top" style="font-size:20px"><span class="mark"><i></i></span><span>buzp<span class="dot">ı</span>ng</span></a><span>Know before you go.</span><span>© 2026 BuzPing</span></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',svg=document.getElementById('svg');
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,lerp=(a,b,t)=>a+(b-a)*t;
+let rnd=7;const R=()=>(rnd=(rnd*16807)%2147483647)/2147483647;
+const G=700; // ground line
+svg.setAttribute('viewBox','170 470 460 330');
+svg.innerHTML=`<defs>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4a4f"/><stop offset=".35" stop-color="#131315"/><stop offset="1" stop-color="#000"/></linearGradient>
+<linearGradient id="tw" x1="0" x2="1"><stop offset="0" stop-color="#3b3b40"/><stop offset=".12" stop-color="#151517"/><stop offset=".8" stop-color="#050505"/><stop offset="1" stop-color="#1d1d20"/></linearGradient>
+<linearGradient id="tb" x1="0" x2="1"><stop offset="0" stop-color="#8d8b87"/><stop offset="1" stop-color="#5f5d59"/></linearGradient>
+<radialGradient id="pd" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#3c3c40"/><stop offset=".25" stop-color="#0d0d0e"/><stop offset="1" stop-color="#000"/></radialGradient>
+<radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="ob" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffb08f"/><stop offset=".45" stop-color="#ff6a3d"/><stop offset="1" stop-color="#c63d14"/></radialGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="rm"><rect x="0" y="${G}" width="800" height="200" fill="url(#fade)"/></mask>
+<clipPath id="up"><rect x="-200" y="-400" width="1200" height="${G+404}"/></clipPath>
+<clipPath id="pc"><ellipse id="pcE" cx="400" cy="${G}" rx="230" ry="34"/></clipPath>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<g id="fig"><path d="M-3-8v8M3-8v8" stroke="#0a0a0a" stroke-width="3.4" stroke-linecap="round"/><path d="M-5.5-16l-2.6 8M5.5-16l2.6 8" stroke="#0a0a0a" stroke-width="3" stroke-linecap="round"/><path d="M-6-17.5Q0-19.5 6-17.5L4.6-6.5h-9.2z" fill="url(#gl)"/><circle cy="-24" r="5.4" fill="url(#gl)"/><ellipse cx="-1.8" cy="-26" rx="1.8" ry="1.1" fill="#fff" opacity=".55"/></g>
+<g id="figU"><path d="M-3-8v8M3-8v8" stroke="#0a0a0a" stroke-width="3.4" stroke-linecap="round"/><path d="M-5.5-16l-3-10M5.5-16l3-10" stroke="#0a0a0a" stroke-width="3" stroke-linecap="round"/><path d="M-6-17.5Q0-19.5 6-17.5L4.6-6.5h-9.2z" fill="url(#gl)"/><circle cy="-24" r="5.4" fill="url(#gl)"/><ellipse cx="-1.8" cy="-26" rx="1.8" ry="1.1" fill="#fff" opacity=".55"/></g>
+</defs>
+<ellipse id="shadow" cx="400" cy="${G+6}" rx="300" ry="48" fill="url(#sh)"/>
+<ellipse id="pud" cx="400" cy="${G}" rx="230" ry="34" fill="url(#pd)"/>
+<ellipse id="pudHi" cx="350" cy="${G-12}" rx="90" ry="6" fill="#fff" opacity=".18"/>
+<g id="refl" mask="url(#rm)" clip-path="url(#pc)"><use href="#city" transform="translate(0 ${2*G}) scale(1 -1)"/></g>
+<g clip-path="url(#up)"><g id="city"><g id="back"></g><g id="towers"></g><g id="clubs"></g></g><g id="spikes"></g></g>
+<g id="beacon" opacity="0"><circle class="ring" r="16" fill="none" stroke="#ff6a3d" stroke-width="2"/><circle class="ring b" r="16" fill="none" stroke="#ff6a3d" stroke-width="2"/></g>
+<g id="orb"><ellipse id="orbSh" rx="20" ry="5" cy="15" fill="#000" opacity=".25"/><circle r="15" fill="url(#ob)"/><ellipse cx="-5" cy="-6" rx="5" ry="3" fill="#fff" opacity=".6"/></g>
+<g clip-path="url(#up)" id="figs"></g>
+<g id="tags" opacity="0"></g>`;
+const $=id=>svg.querySelector('#'+id);
+const mk=(tag,at,parent)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);parent&&parent.appendChild(e);return e};
+
+// buildings
+const back=[[95,48,250],[190,56,330],[300,40,280],[470,60,410],[590,46,300],[665,54,220]];
+const towers=[[140,60,300,.50],[205,50,400,.53],[330,74,520,.56],[408,48,350,.6],[525,64,290,.58],[592,50,360,.62],[650,56,240,.64]];
+const clubs=[[238,108,118,'CLUB',.66,'#ff6a3d'],[446,118,130,'LOUNGE',.7,'#e8457c']];
+const B=[];
+back.forEach(([x,w,h],i)=>B.push({el:mk('rect',{x,width:w,fill:'url(#tb)',rx:3},$('back')),h,t:.5+i*.02,wins:[]}));
+towers.forEach(([x,w,h,t])=>{
+  const g=mk('g',{},$('towers')),el=mk('rect',{x,width:w,fill:'url(#tw)',rx:3},g),wins=[];
+  const cols=Math.floor((w-12)/11);
+  for(let y=G-22;y>G-h+16;y-=15)for(let c=0;c<cols;c++)if(R()>.25)wins.push({el:mk('rect',{x:x+8+c*11+(w-16-cols*11)/2,y,width:6,height:8,rx:1,fill:R()>.8?'#ffd2a1':'#ff8a5c',opacity:0},g),y,th:.68+R()*.26});
+  mk('rect',{x:x+2,width:3,fill:'#fff',opacity:.18,class:'edge'},g);
+  B.push({el,h,t,wins,g,x,w});
+});
+clubs.forEach(([x,w,h,name,t,col])=>{
+  const g=mk('g',{},$('clubs')),el=mk('rect',{x,width:w,fill:'url(#tw)',rx:6},g);
+  const door=mk('rect',{x:x+w/2-11,y:G-34,width:22,height:34,rx:11,fill:col,opacity:0},g);
+  const sign=mk('text',{x:x+w/2,'text-anchor':'middle','font-family':'Outfit,system-ui,sans-serif','font-weight':800,'font-size':17,'letter-spacing':3,fill:col,class:'neon',opacity:0},g);sign.textContent=name;
+  const wins=[];for(let c=0;c<4;c++)wins.push({el:mk('rect',{x:x+10+c*((w-20)/4),y:G-70,width:(w-20)/4-6,height:12,rx:2,fill:col,opacity:0},g),y:G-70,th:.8+c*.03});
+  B.push({el,h,t,wins,door,sign,x,w,col,club:1});
+});
+// spikes
+const SP=[];for(let i=0;i<26;i++){const x=200+R()*400;SP.push({el:mk('polygon',{fill:'url(#gl)'},$('spikes')),x,w:6+R()*10,h:30+R()*110,o:R()*.12})}
+// figures
+const N=16,F=[];
+const carriers=[6,7,8,9],cx=[366,388,412,434];
+const queue=[];clubs.forEach(([x,w],k)=>{for(let j=0;j<8;j++)queue.push([x+w/2+(j%2?1:-1)*(22+Math.floor(j/2)*19),G+16+(j%3)*5])});
+for(let i=0;i<N;i++){const u=mk('use',{href:'#fig'},$('figs'));F.push({el:u,x0:220+i*(360/(N-1))+(R()-.5)*8,t0:.05+i*.011,q:queue[i],s:1.25+R()*.25,ph:R()*6})}
+// tags
+const tg=$('tags');
+const tag=(x,y,txt,bg,fg)=>{const g=mk('g',{transform:`translate(${x} ${y})`},tg);const w=txt.length*8.4+26;mk('rect',{x:-w/2,y:-17,width:w,height:34,rx:17,fill:bg},g);const t=mk('text',{y:6,'text-anchor':'middle','font-family':'Outfit,system-ui,sans-serif','font-weight':700,'font-size':15,fill:fg},g);t.textContent=txt;mk('path',{d:'M-6 16l6 7 6-7z',fill:bg},g);return g};
+tag(292,G-160,'Heating up','#0b0b0b','#fff');tag(505,G-172,'Packed · 96%','#ff6a3d','#fff');tag(367,G-575,'6 friends here','#c8f169','#0b0b0b');
+
+const caps=[[0,'Scroll to start the night'],[.08,'Your crew is waking up…'],[.2,'They grabbed the ping'],[.34,'The night is taking shape…'],[.55,'The city is rising'],[.8,'Spots are heating up'],[.92,'Boston is live. Go.']];
+const cap=document.getElementById('cap'),bar=document.getElementById('bar'),hint=document.getElementById('hint'),hero=document.querySelector('.hero');
+let cur=0,last=-1,lastCap='';
+function render(p,time){
+  const z=ease(seg(p,.36,.8)),vb=[lerp(170,0,z),lerp(470,0,z),lerp(460,800,z),lerp(330,760,z)];svg.setAttribute('viewBox',vb.join(' '));
+  // puddle grows into a glossy plaza
+  const gr=ease(seg(p,.42,.8)),rx=lerp(230,370,gr),ry=lerp(34,58,gr);
+  $('pud').setAttribute('rx',rx);$('pud').setAttribute('ry',ry);$('pcE').setAttribute('rx',rx);$('pcE').setAttribute('ry',ry);
+  $('shadow').setAttribute('rx',rx+70);$('pudHi').setAttribute('rx',lerp(90,170,gr));$('pudHi').setAttribute('cx',lerp(350,300,gr));
+  // buildings
+  for(const b of B){const k=ease(seg(p,b.t,b.t+.18)),h=b.h*k;b.el.setAttribute('y',G-h);b.el.setAttribute('height',h);
+    if(b.g){const e=b.g.querySelector('.edge');e&&(e.setAttribute('y',G-h+4),e.setAttribute('height',Math.max(0,h-8)))}
+    for(const w of b.wins)w.el.setAttribute('opacity',(w.y>G-h+10&&p>w.th)?(.55+.45*Math.sin(time/700+w.y)**2):0);
+    if(b.club){const on=seg(p,.8,.86);b.sign.setAttribute('y',G-h+26);b.sign.setAttribute('opacity',on*(p>.84&&Math.sin(time/90)>.97?.4:1));b.door.setAttribute('opacity',on*.9)}}
+  // spikes erupt then sink
+  const sk=Math.sin(Math.PI*seg(p,.3,.56));
+  for(const s of SP){const h=s.h*Math.max(0,Math.sin(Math.PI*cl(seg(p,.3+s.o,.56+s.o))))*(.6+.4*Math.sin(time/300+s.x));s.el.setAttribute('points',`${s.x-s.w},${G+2} ${s.x+(Math.sin(time/500+s.x)*3)},${G-h} ${s.x+s.w},${G+2}`)}
+  // orb
+  let ox,oy,osq=1;
+  const c1=ease(seg(p,.17,.28)),c2=ease(seg(p,.48,.82));
+  ox=lerp(lerp(640,400,c1),367,c2);oy=lerp(lerp(G-12,G-60,c1),G-520-22,c2);
+  if(c1<1)oy-=Math.sin(Math.PI*c1)*30;
+  osq=1+(1-cl(p*8))*-.15;
+  $('orb').setAttribute('transform',`translate(${ox} ${oy}) scale(1 ${osq})`);
+  $('orbSh').setAttribute('opacity',c2>0?0:.25);
+  const bon=seg(p,.8,.86);$('beacon').setAttribute('opacity',bon);$('beacon').setAttribute('transform',`translate(${ox} ${oy})`);
+  // figures
+  F.forEach((f,i)=>{
+    const rise=ease(seg(p,f.t0,f.t0+.08));let x=f.x0,y=G+44*(1-rise),up=false;
+    const ci=carriers.indexOf(i);
+    if(ci>=0){const k=ease(seg(p,.15,.26));x=lerp(f.x0,cx[ci],k);if(p>.19&&p<.42)up=true}
+    else{x+=Math.sin(time/400+f.ph)*(rise>=1&&p<.36?1.5:0)}
+    const walk=ease(seg(p,.36+i*.006,.6+i*.006));
+    if(walk>0){x=lerp(x,f.q[0],walk);y=lerp(y,f.q[1],walk)}
+    const moving=(walk>0&&walk<1)||(ci>=0&&p>.15&&p<.26);
+    if(moving)y-=Math.abs(Math.sin(time/90+f.ph))*3;
+    if(p>.9)y-=Math.max(0,Math.sin(time/220+f.ph))*2.5;
+    if(ci>=0&&up)y=Math.min(y,G);
+    f.el.setAttribute('href',up||(p>.9&&Math.sin(time/600+f.ph)>.6)?'#figU':'#fig');
+    f.el.setAttribute('transform',`translate(${x} ${y}) scale(${f.s})`);
+  });
+  $('tags').setAttribute('opacity',ease(seg(p,.86,.94)));
+  $('tags').setAttribute('transform',`translate(0 ${(1-seg(p,.86,.94))*12})`);
+  // HUD
+  bar.style.width=(p*100)+'%';hint.style.opacity=p>.03?0:1;
+  let c='';for(const [t,s] of caps)if(p>=t)c=s;if(c!==lastCap){cap.textContent=c;lastCap=c}
+}
+function loop(time){
+  const r=hero.getBoundingClientRect(),target=cl(-r.top/(r.height-innerHeight));
+  cur+=(target-cur)*.1;if(Math.abs(target-cur)<.0005)cur=target;
+  if(r.bottom>0)render(cur,time);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+// marquee
+const words=['Packed','Heating up','Rooftops','Clubs','Lounges','Your crew','Live tonight','Know before you go'];
+const half=words.map((w,i)=>`<span>${w}</span><em>●</em>`).join('');
+document.getElementById('mq').innerHTML=half+half;
+
+// vote demo
+const base=[188,74,32],labels=["I'm going",'Maybe','Not tonight'],res=document.getElementById('res');let pick=-1;
+function drawVote(){const v=base.map((n,i)=>n+(i===pick?1:0)),tot=v.reduce((a,b)=>a+b,0);
+  res.innerHTML=v.map((n,i)=>`<div class="row"><span>${labels[i]}</span><div class="track"><i style="width:${(n/tot*100).toFixed(1)}%"></i></div><b>${Math.round(n/tot*100)}%</b></div>`).join('');
+  document.getElementById('vnote').textContent=pick<0?'Sample numbers for a Tuesday night.':pick===0?`You + ${base[0]} others heading out. Peaks around 11:30 PM.`:pick===1?'Your circle will get a buzz when a spot heats up.':'No worries. We\'ll ping you if it gets wild.'}
+document.getElementById('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick=+b.dataset.k;
+  document.querySelectorAll('#opts button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawVote()});
+drawVote();
+
+// reveals + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io2.unobserve(e.target);
+  e.target.querySelectorAll('b[data-n]').forEach(b=>{const n=+b.dataset.n,pre=b.dataset.p||'',t0=performance.now();
+    const step=t=>{const k=ease(cl((t-t0)/1400));b.textContent=pre+Math.round(n*k);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}),{threshold:.4});
+io2.observe(document.getElementById('stats'));
+
+// waitlist
+// To collect public signups on your own domain, paste a form endpoint here (e.g. https://formspree.io/f/xxxxxxx).
+const WAITLIST_ENDPOINT='https://formspree.io/f/mbgydjgg';
+const wl=document.getElementById('wl'),em=document.getElementById('em'),city=document.getElementById('city'),wlb=document.getElementById('wlb'),msg=document.getElementById('wlmsg');
+const say=(t,c='')=>{msg.textContent=t;msg.className='wlmsg '+c};
+const joined=()=>{wl.classList.add('done');say("You're on the list. We'll email you the moment BuzPing goes live.",'ok')};
+let dbP=null,uid=null;
+async function getDb(){
+  if(!window.claude||!window.claude.use)return null;
+  if(!dbP)dbP=(async()=>{const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(!db||!user)return null;uid=await user.id();return uid?db:null})().catch(()=>null);
+  return dbP;
+}
+try{if(localStorage.getItem('bp-wl'))joined()}catch(e){}
+getDb().then(async db=>{if(!db)return;try{const s=await db.doc('waitlist/'+uid).get();if(s.exists)joined()}catch(e){}});
+wl.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=em.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){em.setAttribute('aria-invalid','true');say('Enter a valid email address.','err');em.focus();return}
+  em.removeAttribute('aria-invalid');wlb.disabled=true;wlb.textContent='Joining…';
+  const rec={email:v,city:city.value||'',signed_up:new Date().toLocaleString(),_subject:'New BuzPing waitlist signup'};
+  try{
+    if(WAITLIST_ENDPOINT){
+      const r=await fetch(WAITLIST_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(rec)});
+      if(!r.ok)throw new Error('endpoint');
+    }else{
+      const db=await Promise.race([getDb(),new Promise(r=>setTimeout(()=>r(null),10000))]);
+      if(!db)throw new Error('nodb');
+      await db.doc('waitlist/'+uid).set(rec);
+    }
+    try{localStorage.setItem('bp-wl','1')}catch(e){}
+    joined();
+  }catch(err){
+    say(err.message==='nodb'?"Signups aren't open on this copy of the page yet. Please check back soon.":"Couldn't save that. Please try again.",'err');
+  }finally{wlb.disabled=false;wlb.textContent='Join the waitlist'}
+});
+}
+</script>
+</body>
+</html>
